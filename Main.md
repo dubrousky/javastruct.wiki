@@ -8,7 +8,7 @@ JavaStruct uses Java 5 annotations to mark Classes and fields as structs. JavaSt
 # General usage
 JavaStruct façade class is used to pack and unpack struct classes. Below is a simple unit test method for checking a struct class. Struct fields hasan order value, because Java JVM specification does not tell anything about order of the class members. They are ordered as their appearance in Sun's implementation but it differs on other JVM's. So every Struct field has to supply an order value.
 
-`
+```
 @StructClass public class Foo{
 
 @StructField(order = 0)
@@ -24,7 +24,7 @@ try{ // Pack the class as a byte buffer Foo f = new Foo(); f.b = (byte)1; f.i = 
 Foo f2 = new Foo();
 JavaStruct.unpack(f2, b);
 } catch(StructException e){ }
-`
+```
 
 Struct operations throws a checked StructException if anything goes wrong.
 
@@ -35,7 +35,7 @@ public void read(String acbFile){ try { FileInputStream fis = new FileInputStrea
 # Primitives
 Using primitives. Note that private and protected fields requires appropriate getter and setter methods. Transient fields are automatically excluded.
 
-`
+```
 @StructClass public class PublicPrimitives implements Serializable { @StructField(order = 0) public byte b;
 
 @StructField(order = 1)
@@ -87,12 +87,12 @@ public boolean equals(Object o){
         && this.d == other.d);
 }
 } 
-`
+```
 
 # Arrays
 Arrays have some prerequisites. When unpacking, sufficent space should be reserved in the array. Only arrays, whose lengths are defined in another field using ArrayLengthMarker (see below section) can be null, they are automatically allocated while unpacking. Other than that they can not be null and uninitialized.
 
-`
+```
 @StructClass public class PublicPrimitiveArrays{ @StructField(order = 0) public byte[] b = new byte[5];
 
 @StructField(order = 1)
@@ -104,7 +104,7 @@ public short[] s;
 @StructField(order = 3)
 public int[] i;
 }
-`
+```
 
 # Array Length Markers
 Array length markers are very useful for the fields whose legth is defined in anoher field. consider the following example. This is a special String struct which has a length fields and length number of 16 bit characters following it.
@@ -113,7 +113,7 @@ Array length markers are very useful for the fields whose legth is defined in an
 
 In order to process this, we have to represent these strings as a special Struct class, lets say AStruct. The length field should be annotated as "ArrayLengthMarker". This way javastruct can automatically use the value in length field while processing the array field during packing and unpacking operations.
 
-` 
+```
 @StructClass public class AString {
 
 @StructField (order = 0 )
@@ -128,4 +128,4 @@ public AString(String content){
     this.chars = content.toCharArray();
 }
 ... }
-`
+```
